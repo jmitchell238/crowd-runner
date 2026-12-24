@@ -1,4 +1,4 @@
-const CACHE = 'ccr-v16';
+const CACHE = 'ccr-v17';
 
 const PRECACHE_URLS = [
   './',
@@ -37,7 +37,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames
-          .filter(cacheName => cacheName !== CACHE)
+          .filter(cacheName => cacheName !== CACHE && /^ccr-v\d/.test(cacheName))
           .map(cacheName => caches.delete(cacheName))
       );
     })
